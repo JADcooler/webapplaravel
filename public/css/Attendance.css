@@ -1,0 +1,13 @@
+.flex-container {
+    display: flex;
+    justify-content: center;
+    padding-left: 10%;
+}
+
+.flex-child {
+    flex: 1;
+}  
+
+.flex-child:first-child {
+    margin-right: 10%;
+} 

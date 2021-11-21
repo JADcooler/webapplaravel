@@ -1,0 +1,64 @@
+p {
+    margin: 0; padding: 0;
+}
+.fname{
+    position:absolute;top:122px;left:500px;white-space:nowrap"
+}
+.page1-div{position:relative;width:918px;height:1188px;}
+
+    .ft00{font-size:13px;font-family:Times New Roman;color:#000000;
+    position:absolute;top:50px;left:735px;white-space:nowrap}
+
+	.ft01{font-size:15px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:65px;left:428px;white-space:nowrap}
+
+	.ft02{font-size:15px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:65px;left:432px;white-space:nowrap}
+
+	.ft03{font-size:16px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:82px;left:346px;white-space:nowrap}
+
+	.ft04{font-size:16px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:82px;left:351px;white-space:nowrap}
+
+	.ft05{font-size:11px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:100px;left:129px;white-space:nowrap}
+
+	.ft06{font-size:18px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:159px;left:129px;white-space:nowrap}
+
+	.ft07{font-size:15px;font-family:Arial;color:#000000;
+        position:absolute;top:178px;left:183px;white-space:nowrap}
+
+	.ft08{font-size:18px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:416px;left:129px;white-space:nowrap}
+
+	.ft09{font-size:13px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:857px;left:355px;white-space:nowrap}
+
+	.ft010{font-size:10px;font-family:Arial;color:#000000;
+        position:absolute;top:788px;left:421px;white-space:nowrap}
+
+	.ft011{font-size:14px;font-family:Arial;color:#000000;
+        position:absolute;top:122px;left:709px;white-space:nowrap}
+    
+	.ft012{font-size:9px;font-family:Arial;color:#000000;
+        position:absolute;top:122px;left:709px;white-space:nowrap}
+
+	.ft013{font-size:7px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:342px;left:478px;white-space:nowrap}
+
+	.ft014{font-size:10px;font-family:Arial;color:#99cc00;
+        position:absolute;top:788px;left:414px;white-space:nowrap}
+
+	.ft015{font-size:15px;line-height:17px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:179px;left:226px;white-space:nowrap}
+
+        .ft0155{font-size:15px;line-height:17px;font-family:Times New Roman;color:#000000;
+                position:absolute;top:179px;left:226px;white-space:nowrap}
+
+	.ft016{font-size:16px;line-height:19px;font-family:Times New Roman;color:#000000;
+        position:absolute;top:213px;left:129px;white-space:nowrap}
+
+	.ft017{font-size:16px;line-height:19px;font-family:Times New Roman,Bold;color:#000000;
+        position:absolute;top:892px;left:129px;white-space:nowrap}
