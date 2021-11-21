@@ -9,6 +9,8 @@ use App\Models\bank_detail;
 use App\Models\next_of_kin;
 use App\Models\Personal_detail;
 use App\Models\leftover;
+use \PDF;
+
 
 class datamanip extends Controller
 {
@@ -89,13 +91,13 @@ class datamanip extends Controller
 
 
 
-/*
+
         $pdt->save();
         $nok->save();
         $ack->save();
         $aca->save();
         $bak->save();
-        $lft->save();*/
+        $lft->save();
         $mes='succesfully entered into database!';
 
 
@@ -111,8 +113,8 @@ class datamanip extends Controller
           $lef=leftover::where('regno', $regno)->first();
 
           $arr=['aca'=>$aca,'ack'=>$ack,'ban'=>$ban, 'nex'=>$nex,'per'=>$per,'lef'=>$lef];
-
-          $pdf = PDF::loadView('regform',$arr);
+          set_time_limit(300);
+          $pdf = PDF::loadView('reg_form',$arr);
           return $pdf->stream('result.pdf', array('Attachment'=>0));
           //return view('reg_form',$arr);
         }
