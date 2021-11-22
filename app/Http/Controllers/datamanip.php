@@ -116,6 +116,10 @@ class datamanip extends Controller
           set_time_limit(300);
           $pdf = PDF::loadView('reg_form',$arr);
           return $pdf->stream('result.pdf', array('Attachment'=>0));
+
+          Storage::put('public/pdf/'.$regno.'.pdf', $pdf->output());
+          
+          return $pdf->download($regno.'.pdf');
           //return view('reg_form',$arr);
         }
 

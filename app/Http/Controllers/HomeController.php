@@ -1,8 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+
 
 class HomeController extends Controller
 {
@@ -24,6 +25,18 @@ class HomeController extends Controller
      */
      public function index()
      {
+       $user = Auth::user();
+       //dd($user);
+         if(Auth::user()->is_admin)
+         {
+           return view('selectadmin');
+         }
+
          return view('select');
      }
+
+     public function adminHome()
+   {
+       return view('selectadmin');
+   }
 }
