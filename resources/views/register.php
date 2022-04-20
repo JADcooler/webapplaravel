@@ -3,7 +3,7 @@
 
 
 
-<form action='\index' method='post' enctype='multipart/form-data'>
+<form action='index' method='post' enctype='multipart/form-data'>
         <div w3-include-html="header.html"></div>
         <include src="./header.html"></include>
         <div class="container">
@@ -446,7 +446,7 @@
                     NCC Unit to be enrolled in
                 </div>
                 <div class="card-body">
-                    <textarea name="NCC Unit" id="NCC Unit" class="form-control form-control-sm"></textarea>
+                    <textarea name="NCCUnit" id="NCCUnit" class="form-control form-control-sm"></textarea>
                 </div>
             </div>
             <br>
@@ -456,7 +456,7 @@
                     Enrollment number
                 </div>
                 <div class="card-body">
-                    <textarea name="NCC Unit" id="NCC Unit" class="form-control form-control-sm" placeholder="Enter if applicable"></textarea>
+                    <textarea name="enrollmentno" id="enrollmentno" class="form-control form-control-sm" placeholder="Enter if applicable"></textarea>
                 </div>
             </div>
             <br>

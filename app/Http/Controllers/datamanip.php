@@ -10,6 +10,7 @@ use App\Models\next_of_kin;
 use App\Models\Personal_detail;
 use App\Models\leftover;
 use \PDF;
+use Dompdf\Dompdf;
 
 
 class datamanip extends Controller
@@ -36,6 +37,7 @@ class datamanip extends Controller
         $lft->dismissed=$request->dismissed;
         $lft->enrollmentno=$request->enrollmentno;
         $lft->willing=$request->willness;
+        $lft->nccunit=$request->NCCUnit;
         //echo dd($request->all());
 
 
@@ -72,7 +74,7 @@ class datamanip extends Controller
         #dd($request->file('signature'));
         $pdt->regno=$regno;
         $pdt->name=$request->name;
-        $pdt->address=($request->address1).'\n'.($request->address2).'\n'.($request->address3);
+        $pdt->address=($request->address1).'<br>'.($request->address2).'<br>'.($request->address3);
         $pdt->contact_no=$request->contactNo;
         $pdt->email=$request->email;
         $pdt->dob=$request->dob;
@@ -82,12 +84,11 @@ class datamanip extends Controller
         $pdt->mothersname=$request->motherName;
         $pdt->nationality=$request->nationality;
         $pdt->bloodgroup=$request->blood;
-        $pdt->identification=$request->idmark_1.'\n'.$request->idmark_2;
+        $pdt->identification=$request->idmark_1.'<br>'.$request->idmark_2;
         $pdt->education=$request->qualification;
         $pdt->marks=$request->qualifications_per;
         $ext = $request->file('profile')->getClientOriginalExtension();
         $pdt->profilepic=$request->file('profile')->storeAs('profilepics', $regno.'.'.$ext);
-
 
 
 
@@ -100,9 +101,8 @@ class datamanip extends Controller
         $lft->save();
         $mes='succesfully entered into database!';
 
-
         $decide=$request->action;
-
+        //dd($request);
         if(!strcmp($decide,'printpdf'))
         {
           $aca=academic_record::where('regno', $regno)->first();
@@ -113,13 +113,30 @@ class datamanip extends Controller
           $lef=leftover::where('regno', $regno)->first();
 
           $arr=['aca'=>$aca,'ack'=>$ack,'ban'=>$ban, 'nex'=>$nex,'per'=>$per,'lef'=>$lef];
-          set_time_limit(300);
+          //set_time_limit(300);
+          //PDF::setOptions(['dpi' => 72, 'defaultFont' => 'serif','fontHeightRatio' => 1.1 ]);
+          $html= view('reg_form',$arr);
+          //$pdf = PDF::loadView('reg_form',$arr)->setPaper('A4','portrait');
+          //return $pdf->stream();
+
+          $dompdf = new Dompdf();
+          $dompdf->loadHtml($html);
+          // (Optional) Setup the paper size and orientation
+          $dompdf->setPaper('A4', 'portrait');
+
+          // Render the HTML as PDF
+          $dompdf->render();
+         return  $dompdf->stream("dompdf_out.pdf", array("Attachment" => false));
+
+          // Output the generated PDF to Browser
+          //return $dompdf->stream();
+          /*
           $pdf = PDF::loadView('reg_form',$arr);
           return $pdf->stream('result.pdf', array('Attachment'=>0));
 
           Storage::put('public/pdf/'.$regno.'.pdf', $pdf->output());
-          
-          return $pdf->download($regno.'.pdf');
+
+          return $pdf->download($regno.'.pdf');*/
           //return view('reg_form',$arr);
         }
 

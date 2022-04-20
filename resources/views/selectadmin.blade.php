@@ -10,7 +10,13 @@
                 <div class="card-header">{{ __('Dashboard') }}</div>
 
                 <div class="card-body">
-                    <a href='elimination'><button>Record deletion</button></a>                                        
+                    <a href='elimination'><button>Record deletion</button></a>
+                </div>
+                <div class="card-body">
+                    <a href='campselection'><button>Camp selection</button></a>
+                </div>
+                <div class="card-body">
+                    <a href='attendance'><button>Attendance</button></a>
                 </div>
             </div>
         </div>

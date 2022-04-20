@@ -10,6 +10,9 @@ use App\Http\controllers\RemovebuttonController;
 use App\Http\controllers\ParadeController;
 use App\Http\controllers\ActivitiesController;
 use App\Http\controllers\CampController;
+use App\Http\controllers\FilldetailsController;
+use App\Http\controllers\scholarshipController;
+use App\Http\controllers\AttendanceController;
 
 
 
@@ -26,31 +29,67 @@ use App\Http\controllers\CampController;
 |
 */
 
-//Route::get('/register', 'RegistrationController@index');
-Route::get('testing',[SQLController::class,'index']);
-Route::get('test2',[TestingController::class,'putdata']);
-Route::get('elimination',[RemoveController::class,'index']);
-//Route::get('test2req',[TestingController::class,'putdata']);
-Route::post('test2',[TestreqController::class,'data']);
-Route::post('elimination',[RemovebuttonController::class,'data']);
+
 
 Route::get('/', function () {
     return view('welcometoncc');
 });
-Route::post('index',[datamanip::class,'index']);
 
-Route::post('activity',[ActivitiesController::class,'postreq'])->middleware('auth');
 
 Auth::routes(['verify'=>true]);
+
+
+
 
 Route::get('/registers', [App\Http\Controllers\RegistrationController::class, 'index'])->name('registers');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
-
+/*
+//select.blade.php menu routes
+Route::get('filldetails',[FilldetailsController::class,'index'])->middleware('auth');
 Route::get('parade',[ParadeController::class,'index'])->middleware('auth');
 Route::get('activities',[ActivitiesController::class,'index'])->middleware('auth');
 Route::get('camp',[CampController::class,'index'])->middleware('auth');
+Route::get('scholarship',[scholarshipController::class,'index'])->middleware('auth');
+*/
+
+Route::group(['middleware' => ['onlyuserallowed'] ],function(){
+  Route::get('filldetails',[FilldetailsController::class,'index']);
+  Route::get('parade',[ParadeController::class,'index']);
+  Route::get('activities',[ActivitiesController::class,'index']);
+  Route::get('camp',[CampController::class,'index']);
+  Route::get('scholarship',[scholarshipController::class,'index']);
+
+
+  Route::post('index',[datamanip::class,'index']);
+  Route::post('fdetails',[FilldetailsController::class,'filldetails']);
+  Route::post('activity',[ActivitiesController::class,'postreq']);
+
+});
+
+Route::group(['middleware' => ['onlyadminallowed'] ],function(){
+  //Route::get('/register', 'RegistrationController@index');
+  Route::get('testing',[SQLController::class,'index']);
+  Route::get('test2',[TestingController::class,'putdata']);
+  Route::get('elimination',[RemoveController::class,'index']);
+  Route::get('attendance',[AttendanceController::class,'index']);
+
+
+  Route::get('campselection',[CampController::class,'camper']);
+  Route::get('camperquery',[CampController::class,'camperquery']);
+  //Route::get('test2req',[TestingController::class,'putdata']);
+
+
+  Route::post('test2',[TestreqController::class,'data']);
+  Route::post('elimination',[RemovebuttonController::class,'data'])->middleware('auth');
+  Route::post('campgenerator',[CampController::class,'campgenerator'])->middleware('auth');
+
+});
+
+
+
+
 /*
 Auth::routes();
 

@@ -13,7 +13,11 @@
                   <?php
                   echo $message;
                   ?>
-
+                  <script>
+                     setTimeout(function() {
+                         window.location.href = "login"
+                     }, 2000); // 2 second
+                  </script>
 
                 </div>
             </div>
