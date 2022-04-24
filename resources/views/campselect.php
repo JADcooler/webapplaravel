@@ -19,17 +19,17 @@
             </div>
         </a>
         <ul id="taskbar">
-          <li><a class="active" href="welcome.html">HOME</a></li>
-          <li><a class="active" href="login.html">LOGIN</a></li>
-          <li><a class="active" href="register.html">REGISTER</a></li>
-          <div class="dropdown">
+          <li><a class="active" href="home">HOME</a></li>
+          <li><a class="active" href="login">LOGIN</a></li>
+          <li><a class="active" href="register">REGISTER</a></li>
+          <!--<div class="dropdown">
             <button class="dropbtn">ACTIVITY</button>
             <div class="dropdown-content">
                 <a class="active" href="activity.html">ADD ACTIVITY</a>
             <a href="#">REMOVE ACTIVITY</a>
             <a href="#">Link 3</a>
             </div>
-            </div>
+          </div>-->
         </ul>
 <center>
         <h2>NCC CAMP SELECTION</h2>

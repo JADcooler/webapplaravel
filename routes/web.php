@@ -74,7 +74,8 @@ Route::group(['middleware' => ['onlyadminallowed'] ],function(){
   Route::get('test2',[TestingController::class,'putdata']);
   Route::get('elimination',[RemoveController::class,'index']);
   Route::get('attendance',[AttendanceController::class,'index']);
-
+  Route::post('attendance',[AttendanceController::class,'postindex']);
+  route::post('turnoutentry',[AttendanceController::class,'entryindex']);
 
   Route::get('campselection',[CampController::class,'camper']);
   Route::get('camperquery',[CampController::class,'camperquery']);
