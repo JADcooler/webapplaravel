@@ -208,7 +208,7 @@
                                 </div>
                                 <div class="card-body">
                                     <select name="gender"id="gender" class="form-control form-control-sm">
-                                        <option value="" disabled selected>-- SELECT GENDER --</option>
+                                        <option value="" disabled selected>SELECT GENDER</option>
                                         <option value="Male">Male</option>
                                         <option value="Female">Female</option>
                                         <option value="Other">Other</option>
@@ -255,7 +255,17 @@
                                     Blood Group
                                 </div>
                                 <div class="card-body">
-                                    <input name="blood" id="blood" type="text" class="form-control form-control-sm" placeholder="Enter your Blood Group">
+                                    <select name="blood"id="blood" class="form-control form-control-sm">
+                                        <option value="" disabled selected>SELECT BLOOD GROUP</option>
+                                        <option value="O-ve">O-ve</option>
+                                        <option value="O+ve">O+ve</option>
+                                        <option value="A-ve">A-ve</option>
+                                        <option value="A+ve">A+ve</option>
+                                        <option value="B-ve">B-ve</option>
+                                        <option value="B+ve">B+ve</option>
+                                        <option value="AB-ve">AB-ve</option>
+                                        <option value="AB+ve">AB+ve</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -282,16 +292,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4 box">
-                                <div class="card">
-                                    <div class="card-header green-bg">
-                                        Marks in (%)
-                                    </div>
-                                    <div class="card-body">
-                                        <input name="qualifications_per" id="qualifications_per" type="text" class="form-control form-control-sm" placeholder="Enter your Marks in (%)">
-                                    </div>
-                                </div>
-                            </div>
+
                     </div>
                 </div>
             </div>
@@ -517,7 +518,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Aadhaar/UID No. (If allotted)</label>
-                                <input name="Aadhar No" id="Aadhar No" type="text" class="form-control form-control-sm" placeholder="Enter Aadhar NO.">
+                                <input name="Aadhar No" id="Aadhar No" type="number"  class="form-control form-control-sm" placeholder="Enter Aadhar NO.">
                             </div>
                             <div class="form-group">
                                 <label>PAN Card No. (If allotted)</label>
@@ -528,6 +529,45 @@
                     <br>
                 </div>
             </div>
+            <br>
+            <div class="card shadow">
+                <div class="card-header green-bg">
+                    Document upload
+                </div>
+
+                <div class="card-body">
+                    <div class="card">
+                        <div class="card-body">
+
+
+                          <div class="form-group">
+                            <label>Aadhar card</label>
+                              <input type="file" name="aadharimg" id="aad" class="form-control form-control-sm" accept="image/*">
+                          </div>
+                          <div class="form-group">
+                            <label>Passbook</label>
+                              <input type="file" name="passbookimg" id="passbookimg" class="form-control form-control-sm" accept="image/*">
+                          </div>
+                          <div class="form-group">
+                            <label>10th marksheet</label>
+                              <input type="file" name="10thmarksheet" id="10thmarksheet" class="form-control form-control-sm" accept="image/*">
+                          </div>
+                          <div class="form-group">
+                            <label>12th marksheet</label>
+                              <input type="file" name="12thmarksheet" id="12thmarksheet" class="form-control form-control-sm" accept="image/*">
+                          </div>
+                          <div class="form-group">
+                            <label>Community certificate</label>
+                              <input type="file" name="communityimg" id="communityimg" class="form-control form-control-sm" accept="image/*">
+                          </div>
+
+
+                        </div>
+                    </div>
+                    <br>
+                </div>
+            </div>
+
             <br>
 <!--
 
@@ -737,6 +777,7 @@
             <button name ="action" type="submit" value="index" class="btn btn-secondary" style="float: right;" >Submit Credentials</button>
             <button name ="action" type="submit" value="printpdf" class="btn btn-secondary" style="float: left;" >print PDF</button>
         </div>
+
         <br><br>
     </form>
     </body>

@@ -9,6 +9,7 @@ use App\Models\bank_detail;
 use App\Models\next_of_kin;
 use App\Models\Personal_detail;
 use App\Models\leftover;
+use App\Models\addedimage;
 use \PDF;
 use Dompdf\Dompdf;
 
@@ -27,6 +28,24 @@ class datamanip extends Controller
         $nok= new next_of_kin;
         $pdt= new Personal_detail;
         $lft= new leftover;
+        $img= new addedimage;
+
+        $img->regno=$regno;
+        $ext = $request->file('aadharimg')->getClientOriginalExtension();
+        $img->aadharimg= $request->file('aadharimg')->storeAs('public/aadharimgs', $regno.'.'.$ext);
+
+        $ext = $request->file('passbookimg')->getClientOriginalExtension();
+        $img->passbookimg= $request->file('passbookimg')->storeAs('public/passbookimg', $regno.'.'.$ext);
+
+        $ext = $request->file('10thmarksheet')->getClientOriginalExtension();
+        $img->marksheet10= $request->file('10thmarksheet')->storeAs('public/10thmarksheet', $regno.'.'.$ext);
+
+        $ext = $request->file('12thmarksheet')->getClientOriginalExtension();
+        $img->marksheet12= $request->file('12thmarksheet')->storeAs('public/12thmarksheet', $regno.'.'.$ext);
+
+        $ext = $request->file('communityimg')->getClientOriginalExtension();
+        $img->communityimg= $request->file('communityimg')->storeAs('public/communityimg', $regno.'.'.$ext);
+
 
 
 
@@ -54,7 +73,7 @@ class datamanip extends Controller
         $ack->place=$request->place;
         $ack->date=$request->date;
         $ext = $request->file('signature')->getClientOriginalExtension();
-        $ack->signature= $request->file('signature')->storeAs('signatures', $regno.'.'.$ext);
+        $ack->signature= $request->file('signature')->storeAs('public/signatures', $regno.'.'.$ext);
 
 
 
@@ -88,17 +107,19 @@ class datamanip extends Controller
         $pdt->education=$request->qualification;
         $pdt->marks=$request->qualifications_per;
         $ext = $request->file('profile')->getClientOriginalExtension();
-        $pdt->profilepic=$request->file('profile')->storeAs('profilepics', $regno.'.'.$ext);
+        $pdt->profilepic=$request->file('profile')->storeAs('public/profilepics', $regno.'.'.$ext);
 
 
 
-
+/*
         $pdt->save();
         $nok->save();
         $ack->save();
         $aca->save();
         $bak->save();
         $lft->save();
+        $img->save();
+*/
         $mes='succesfully entered into database!';
 
         $decide=$request->action;
@@ -111,22 +132,23 @@ class datamanip extends Controller
           $nex=next_of_kin::where('regno', $regno)->first();
           $per=Personal_detail::where('regno', $regno)->first();
           $lef=leftover::where('regno', $regno)->first();
+          $img=addedimage::where('regno',$regno)->first();
 
-          $arr=['aca'=>$aca,'ack'=>$ack,'ban'=>$ban, 'nex'=>$nex,'per'=>$per,'lef'=>$lef];
+          $arr=['aca'=>$aca,'ack'=>$ack,'ban'=>$ban, 'nex'=>$nex,'per'=>$per,'lef'=>$lef,'img'=>$img];
           //set_time_limit(300);
           //PDF::setOptions(['dpi' => 72, 'defaultFont' => 'serif','fontHeightRatio' => 1.1 ]);
           $html= view('reg_form',$arr);
           //$pdf = PDF::loadView('reg_form',$arr)->setPaper('A4','portrait');
           //return $pdf->stream();
 
-          $dompdf = new Dompdf();
+          $dompdf = new Dompdf(array('enable_remote' => true));
           $dompdf->loadHtml($html);
           // (Optional) Setup the paper size and orientation
           $dompdf->setPaper('A4', 'portrait');
 
           // Render the HTML as PDF
           $dompdf->render();
-         return  $dompdf->stream("dompdf_out.pdf", array("Attachment" => false));
+         return  $dompdf->stream("dompdf_out.pdf", array("Attachment" => false,"isRemoteEnabled" => true));
 
           // Output the generated PDF to Browser
           //return $dompdf->stream();

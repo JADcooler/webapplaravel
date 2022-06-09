@@ -84,6 +84,7 @@ Route::group(['middleware' => ['onlyadminallowed'] ],function(){
 
   Route::post('test2',[TestreqController::class,'data']);
   Route::post('elimination',[RemovebuttonController::class,'data'])->middleware('auth');
+  Route::post('eliminationreason',[RemovebuttonController::class,'reason']);
   Route::post('campgenerator',[CampController::class,'campgenerator'])->middleware('auth');
 
 });

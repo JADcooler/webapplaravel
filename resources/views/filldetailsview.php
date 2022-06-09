@@ -106,6 +106,27 @@
                     <input type="text"  name="name" id="name" class="form-control form-control-sm" placeholder="Enter your Name">
                 </div>
             </div>
+            <br>
+
+            <div class="card shadow">
+                <div class="card-header green-bg">
+                    Institution name
+                </div>
+                <div class="card-body">
+                  <select name="insti" id="insti" class="form-control form-control-sm">
+                      <option value="" disabled selected>Select Name of Institution</option>
+                      <optgroup label="List of schools">
+                          <!--<option value="B.Tech Information Technology">Information Technology</option> -->
+                      </optgroup>
+                      <optgroup label="List of colleges">
+                        <option value="Thiagarajar college of Engineering">TCE - Thiagarajar college of Engineering</option>
+                          <option value="Annai Fathima College of Arts and Science">AFC - Annai Fathima College of Arts and Science</option>
+                          <option value="Pandian Saraswathi Yadav Engineering College">PSY - Pandian Saraswathi Yadav Engineering College</option>
+                          <option value="Kalasalingam Academy of Research and Education">KLU - Kalasalingam Academy of Research and Education</option>
+                      </optgroup>
+                  </select>
+                </div>
+            </div>
 
             <br>
             <div class="card shadow">

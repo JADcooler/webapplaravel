@@ -30,6 +30,7 @@ class FilldetailsController extends Controller
         $cmp->dateofenrollment=$request->dateofenrollment;
         $cmp->dateofbirth=$request->dateofbirth;
         $cmp->mobileno=$request->mobileno;
+        $cmp->insti=$request->insti;
 
         $user = Auth::user();
 

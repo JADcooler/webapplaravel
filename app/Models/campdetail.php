@@ -10,4 +10,6 @@ class campdetail extends Model
     use HasFactory;
     public $timestamps= false ;
     protected $primaryKey = 'regno';
+    public $incrementing = false;
+
 }

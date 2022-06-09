@@ -1,11 +1,113 @@
+<style>
+
+.headings
+{
+  font-size:20px;
+  line-height:115%;
+  font-family:"Times New Roman",serif;
+  font-weight:bold;
+
+}
+
+.css_table{
+  margin-left: auto;
+  margin-right: auto;
+
+
+}
+
+table.css_table td
+{
+padding-right: 40px;
+}
+
+
+</style>
+<div align="center" style='margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:107%;font-size:15px;font-family:"Calibri",sans-serif;'>
 <p style='margin-top:0cm;margin-right:-13.1pt;margin-bottom:0cm;margin-left:0cm;line-height:107%;font-size:15px;font-family:"Calibri",sans-serif;text-align:center;'><strong><u><span style='font-size:27px;line-height:107%;font-family:"Times New Roman",serif;'>NOMINAL ROLL FOR CATC CAMP &nbsp;&ndash; IDAIYAPATTI</span></u></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:107%;font-size:15px;font-family:"Calibri",sans-serif;text-align:center;'><span style='font-size:19px;line-height:107%;font-family:"Times New Roman",serif;'>&nbsp;</span></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;'><strong><span style='font-size:24px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></strong><strong><span style='font-size:23px;line-height:115%;font-family:"Times New Roman",serif;'>NAME OF UNIT &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;4(TN) ENGR COY, NCC.</span></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;text-indent:36.0pt;'><strong><span style='font-size:23px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;NCC GROUP HQ&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;NCC GROUP HQ, MADURAI-02.</span></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:36.0pt;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;text-indent:36.0pt;'><strong><span style='font-size:23px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;NCC DIRECTORATE&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;TN, PY&amp;AN, CHENNAI-09.</span></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:36.0pt;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;text-indent:36.0pt;'><strong><span style='font-size:23px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;NAME OF INSTITUTION&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;THIAGARAJAR COLLEGE OF ENGINEERING</span></strong><strong><span style='font-size:16px;line-height:115%;font-family:"Times New Roman",serif;'>.</span></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;'><strong><span style='font-size:16px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp;</span></strong></p>
-<p style='margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;line-height:115%;font-size:15px;font-family:"Calibri",sans-serif;'><strong><span style='font-size:16px;line-height:115%;font-family:"Times New Roman",serif;'>&nbsp;</span></strong></p>
+<p style='margin-top:0cm;margin-right:-13.1pt;margin-bottom:0cm;margin-left:0cm;line-height:107%;font-size:15px;font-family:"Calibri",sans-serif;text-align:center;'><strong><u><span style='font-size:27px;line-height:107%;font-family:"Times New Roman",serif;'><?php echo $from." to ".$to ?></span></u></strong></p>
+</div>
+
+<br>
+
+<table class="css_table">
+  <tr>
+    <td>
+      <div class="headings">
+        NAME OF UNIT
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+        :
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+         4(TN) ENGR COY, NCC.
+      </div>
+    </td>
+
+  </tr>
+
+  <tr>
+    <td>
+      <div class="headings">
+        NCC GROUP HQ
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+        :
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+         NCC GROUP HQ, MADURAI-02.
+      </div>
+    </td>
+
+  </tr>
+
+  <tr>
+    <td>
+      <div class="headings">
+        NCC DIRECTORATE
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+        :
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+         TN, PY&AN, CHENNAI-09.
+      </div>
+    </td>
+
+  </tr>
+
+  <tr>
+    <td>
+      <div class="headings">
+         NAME OF INSTITUTION
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+        :
+      </div>
+    </td>
+    <td>
+      <div class="headings">
+         <?php echo "THIAGARAJAR COLLEGE OF ENGINEERING.".'' ?>
+      </div>
+    </td>
+
+  </tr>
+</table>
+<br>
 <div align="center" style='margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:107%;font-size:15px;font-family:"Calibri",sans-serif;'>
     <table style="width: 8.2e+2pt;border-collapse:collapse;border:none;">
         <tbody>

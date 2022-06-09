@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Sample Registration Page</title>
+    <style>
+
+	table,td,th {
+	  margin-left: auto;
+	  margin-right: auto;
+	  margin-top: 0px;
+	}
+
+	textarea{
+		resize:none;
+	}
+	.ff * {
+		vertical-align:middle;
+	}
+        body {
+            background-color: rgb(230, 236, 240);
+        }
+
+        form {
+            padding: 10px;
+            line-height: 10px
+        }
+
+        main {
+            width: 20px;
+            height: 20px;
+            padding: 10px;
+            background: beige;
+        }
+
+        .imgcontainer {
+            text-align: center;
+            /*border-radius: 500%;*/
+            margin: 20px 12px;
+        }
+
+
+
+        button {
+            background-color: rgb(0, 0, 0);
+            cursor: pointer;
+            width: 100px;
+            height: 25px;
+        }
+
+        button:hover {
+            opacity: 0.52;
+        }
+    </style>
+</head>
+
+
+
+<body>
+    <p style="color:rgb(69, 141, 10);
+font-size:49.9px;
+font-weight:bold;
+text-align:center;">
+        Registration form
+
+    </p>
+        <form action="store.jsp" method="post">
+            <b><div font-family: Open Sans;>
+<table>
+<tr><td> <label for='FirstName'>First name</label> </td>	<td> <input type="text" name="FirstName" id="FirstName" value="" placeholder="Name"required></td>
+<tr><td> <label for='LastName'>Last name</label> </td><td>	 <input type="text" name="LastName" id="LastName" value=""placeholder="Last Name" required></td>
+<tr><td> <label for='fathersname'>Father's name</label>  </td><td> <input type="text" name="fathersname" id="fathersname" value=""placeholder="Father's name" required></td>
+
+<tr><td> <label for='birth'>date of birth</label> </td><td><input type='date' id='birth' name='birth' required></td>
+
+<tr><td> <label for='aadhar'>aadhar number</label></td><td><input type="text" name="aadhar" id="aadhar" value="" placeholder="Aadhar number" required></td>
+
+
+
+<tr><td> <label for='phone'>phone number</label></td><td><input type="text" name='phone' id='phone' value="" placeholder='phone number' required></td>
+
+
+
+<tr><td> <label for='gender'>Gender</label></td><td>
+<select id='gender'name='gender'>
+<option>female</option>
+<option>male</option>
+</select>
+</td>
+
+<tr><td>
+<div class='ff'>
+<label for='address'>Address</label></td><td><textarea height=4 width=20 type="text" name='address' id='address' value="" placeholder="Address" required></textarea></td>
+</div>
+<tr><td>
+<label for='usrname'>Username</label>  </td><td>	 <input type="text" id="usrname" name="usrname"placeholder="Username Name" required></td>
+<tr><td> <label for='psw'>Password</label></td> <td> <input type="password" name="psw" placeholder="Password" id="psw" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required></td>
+<tr><td>
+<label>
+  <input type="checkbox" checked="checked" name="remember"> Remember me
+</label></td><td>
+<label style="color:red">* Must be filled out</label>
+</td>
+</b>
+
+<tr><td>
+            <button type="button" class="cancelbtn " style="color:White">Cancel</button>
+</td>
+<td>
+            <button type="button" onclick="submit()"class="cancelbtn " style="color:White">Submit</button>
+</td>
+</tr>
+<tr><td>
+            <span class="Password"><a href="# ">Forget password?</a></span>
+</td><td>
+            <span><a href="C:\Users\Student\Desktop\JS Exercise File\Login page\Login.html">Already register?</a></span>
+</td>
+</tr>
+</table>
+
+    </form>
+
+    <div id="cursor" class="cursor--moved cursor--hidden" style="top: 231px; left: 1036px;"></div>
+
+
+<div class="about-section">
+  <h3 style='text-align:center;'>About Us Page</h3>
+  <p style='text-align:center;'>This is the page used for tracking the attendance of MGNERA members using image recognition.</p>
+
+</body>
+
+</html>

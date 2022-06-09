@@ -362,5 +362,33 @@ Fullname and address or office&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#
 <div style="position:absolute;top:655px;left:335px;white-space:nowrap" class="ft00">__</div>
 <div style="position:absolute;top:665px;left:335px;white-space:nowrap" class="ft06">(Signature of the OC Unit the office)<br/></div>
 
+ <div class="page_break"></div>
+
+<img style='object-fit: cover;width: 100%;' src="<?php echo asset(substr_replace($img['aadharimg'],'storage',0,6)) ?>" alt="not found">
+<div class="page_break"></div>
+<img style='object-fit: cover;width: 100%;' src="<?php echo asset(substr_replace($img['passbookimg'],'storage',0,6)) ?>" alt="not found">
+<div class="page_break"></div>
+<img style='object-fit: cover;width: 100%;' src="<?php echo asset(substr_replace($img['marksheet10'],'storage',0,6)) ?>" alt="not found">
+<div class="page_break"></div>
+<img style='object-fit: cover;width: 100%;' src="<?php echo asset(substr_replace($img['marksheet12'],'storage',0,6)) ?>" alt="not found">
+<div class="page_break"></div>
+<img style='object-fit: cover;width: 100%;'src="<?php echo asset(substr_replace($img['communityimg'],'storage',0,6)) ?>" alt="not found">
+ <div><?php
+/*
+
+ echo $per['profilepic'].$per['regno']."<br>";
+
+$newstring = substr_replace($per['profilepic'],'storage',0,6);
+
+echo $newstring."<br>";
+
+$newr = substr_replace($per['profilepic'],'storage',1,3);
+echo $img['aadharimg'];
+echo $newr;
+<img src="<?php echo asset($newstring); ?>" alt="not found">
+*/
+ ?></div>
+
+
     </body>
     </html>

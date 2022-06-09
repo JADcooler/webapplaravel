@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Dompdf\Dompdf;
 use App\Models\campdetail;
+use Illuminate\Support\Facades\DB;
+
 class CampController extends Controller
 {
     public function camper()
@@ -16,9 +18,44 @@ class CampController extends Controller
     public function camperquery(Request $request)
     {
 
+      $cmpyear='<>';
+      $cmpsdsw='<>';
+      $cmpinsti='<>';
+
+      $cmpyear1='-1';
+      $cmpsdsw1='-1';
+      $cmpinsti1='-1';
+
+      if($request->year!='ALL')
+      {
+          $cmpyear='=';
+          $cmpyear1=$request->year;
+      }
+      if($request->sdsw!='ALL')
+      {
+          $cmpsdsw = '=';
+          $cmpsdsw1 = $request->sdsw;
+      }
+      if($request->insti!='ALL')
+      {
+          $cmpinsti='=';
+          $cmpinsti1=$request->insti;
+      }
+
+      $users = DB::table('campdetails')
+                ->where('year', $cmpyear, $cmpyear1)
+                ->where('gender', $cmpsdsw, $cmpsdsw1)
+                ->where('insti',$cmpinsti,$cmpinsti1)
+                ->get();
+
+            //dd($users);
+              return view('campselect',['records'=>$users]);
+
+/*
       if($request->year=='ALL' and $request->sdsw=='ALL')
       {
         $alldetails=campdetail::all();
+        dd($alldetails);
         return view('campselect',['records'=>$alldetails]);
       }
 
@@ -34,11 +71,13 @@ class CampController extends Controller
       {
         $details=campdetail::where('year',$request->year)->get();
         return view('campselect',['records'=>$details]);
-      }
+      }*/
     }
 
     public function campgenerator(Request $request)
     {
+
+
       $okay=$request->input('selections');
       $sd=array();
       $sw=array();
@@ -50,17 +89,22 @@ class CampController extends Controller
         else array_push($sw,$stuff);
       }
 
+
+
+
+
+
+      $from = date('d-m-Y', strtotime($request->from));
+      $to = date('d-m-Y', strtotime($request->to));
+
+
       if($request->buttontype=='detailed')
       {
-
-          return view('detailedcamp',['sd'=>$sd,'sw'=>$sw]);
+          return view('detailedcamp',['sd'=>$sd,'sw'=>$sw,'from'=>$from,'to'=>$to]);
       }
       else
       {
         // code...
-
-
-
         return view('campformgenerator',['sd'=>$sd,'sw'=>$sw]);
       }
     }
